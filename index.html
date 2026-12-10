@@ -52,10 +52,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 24px;
     z-index: 45;
     cursor: pointer;
-    background: radial-gradient(circle at center, rgba(38, 18, 66, 0.28) 0%, rgba(4, 4, 12, 0.52) 100%);
-    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+    background: radial-gradient(circle at 50% 46%, rgba(82, 34, 132, 0.24) 0%, rgba(12, 7, 26, 0.45) 55%, rgba(4, 4, 12, 0.68) 100%);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s;
     touch-action: manipulation;
   }
   #start-overlay.hidden {
@@ -64,52 +65,101 @@
     pointer-events: none;
   }
   .start-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    padding: 26px 38px;
-    border-radius: 28px;
-    background: rgba(20, 11, 38, 0.56);
-    border: 1px solid rgba(255, 196, 230, 0.34);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 140, 205, 0.18);
+    gap: 14px;
+    max-width: 340px;
+    padding: 20px 24px;
     text-align: center;
-    animation: startFloat 3.2s ease-in-out infinite;
-    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    animation: startFloat 3.6s ease-in-out infinite;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .start-card::before {
+    content: "";
+    position: absolute;
+    inset: -32px -44px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 148, 210, 0.18) 0%, rgba(180, 120, 255, 0.10) 45%, transparent 72%);
+    filter: blur(18px);
+    z-index: -1;
+    pointer-events: none;
   }
   #start-overlay:hover .start-card {
-    transform: scale(1.04);
-    border-color: rgba(255, 206, 236, 0.62);
-    background: rgba(28, 15, 52, 0.68);
+    transform: scale(1.03);
   }
   #start-overlay:active .start-card {
     transform: scale(0.97);
   }
-  .start-badge {
-    font-size: 28px;
-    line-height: 1;
-    filter: drop-shadow(0 0 10px rgba(255, 165, 220, 0.75));
+  .start-emblem {
+    width: 68px;
+    height: 52px;
+    filter: drop-shadow(0 0 16px rgba(255, 154, 214, 0.65));
+    animation: emblemPulse 2.6s ease-in-out infinite;
+  }
+  .start-kicker {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(255, 218, 240, 0.72);
+    font-weight: 500;
   }
   .start-title {
-    font-size: clamp(22px, 4.5vw, 32px);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    background: linear-gradient(90deg, #ffb4dc, #ffe394, #d6b2ff);
+    font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", "Apple Chancery", cursive;
+    font-style: italic;
+    font-size: clamp(38px, 9.5vw, 56px);
+    line-height: 1.12;
+    font-weight: 400;
+    background: linear-gradient(100deg, #ff9fd2 0%, #ffe699 48%, #d6adff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    text-shadow: 0 0 24px rgba(255, 160, 215, 0.25);
+    filter: drop-shadow(0 0 18px rgba(255, 155, 215, 0.38));
+    padding: 0 8px;
   }
-  .start-sub {
+  .start-pill {
+    position: relative;
+    overflow: hidden;
+    margin-top: 6px;
+    padding: 11px 28px;
+    border-radius: 999px;
     font-size: 13px;
-    color: rgba(255, 232, 246, 0.78);
-    letter-spacing: 0.04em;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #fff2f9;
+    background: linear-gradient(135deg, rgba(255, 146, 206, 0.24), rgba(182, 130, 255, 0.24));
+    border: 1px solid rgba(255, 208, 236, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .start-pill::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    animation: pillShimmer 3.2s ease-in-out infinite;
+  }
+  body.waiting #controls {
+    opacity: 0 !important;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(14px);
   }
   @keyframes startFloat {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-6px); }
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes emblemPulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 14px rgba(255, 154, 214, 0.55)); }
+    50% { transform: scale(1.07); filter: drop-shadow(0 0 22px rgba(255, 210, 150, 0.78)); }
+  }
+  @keyframes pillShimmer {
+    0%, 55% { left: -120%; }
+    100% { left: 150%; }
   }
   @keyframes hintPulse {
     0%, 100% { opacity: 0.65; transform: translateX(-50%) scale(1); }
@@ -287,16 +337,33 @@
   }
 </style>
 </head>
-<body>
+<body class="waiting">
 <canvas id="stage"></canvas>
 
 <div id="music-hint" class="hidden">♪ Click anywhere for music</div>
 
 <div id="start-overlay" role="button" tabindex="0" aria-label="Click to Start Ma'am">
   <div class="start-card">
-    <div class="start-badge">✨💘✨</div>
+    <svg class="start-emblem" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="hg" x1="16" y1="12" x2="64" y2="52" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ff9cd0"/>
+          <stop offset="50%" stop-color="#ffe28a"/>
+          <stop offset="100%" stop-color="#cfa4ff"/>
+        </linearGradient>
+      </defs>
+      <path d="M24 28C14 23 8 15 11 10C14 6 23 12 29 20" stroke="rgba(255,235,250,0.85)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M25 33C16 32 10 26 12 22" stroke="rgba(255,215,242,0.65)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M56 28C66 23 72 15 69 10C66 6 57 12 51 20" stroke="rgba(255,235,250,0.85)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M55 33C64 32 70 26 68 22" stroke="rgba(255,215,242,0.65)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M40 48C40 48 24 37.5 24 26.5C24 21.5 28 18 32.5 18C35.8 18 38.6 19.9 40 22.6C41.4 19.9 44.2 18 47.5 18C52 18 56 21.5 56 26.5C56 37.5 40 48 40 48Z" fill="url(#hg)"/>
+      <circle cx="14" cy="40" r="1.4" fill="#ffe28a" opacity="0.9"/>
+      <circle cx="67" cy="39" r="1.2" fill="#ff9cd0" opacity="0.9"/>
+      <circle cx="40" cy="8" r="1.3" fill="#ffffff" opacity="0.85"/>
+    </svg>
+    <div class="start-kicker">Woven in the Night Sky</div>
     <div class="start-title">Click to Start, Ma'am</div>
-    <div class="start-sub">Tap to begin the portrait &amp; music ♪</div>
+    <div class="start-pill">Tap anywhere to begin ♪</div>
   </div>
 </div>
 
@@ -2798,6 +2865,7 @@
   function beginExperience() {
     if (showStarted) return;
     showStarted = true;
+    document.body.classList.remove('waiting');
     startOverlay.classList.add('hidden');
     AudioEngine.unlock();
     if (analysisData) startShow();
